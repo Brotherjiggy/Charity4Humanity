@@ -52,49 +52,94 @@
   <main>
 
     <!-- HERO -->
-    <section class="hero" id="home">
-      <div class="hero-overlay"></div>
+  
+<section class="hero" id="home">
 
-      <div class="container hero-content">
+  <div class="hero-slides">
 
-        <span class="eyebrow light">
-          <span class="live-dot"></span>
-          A WORLD BUILT ON COMPASSION
-        </span>
+    <div class="hero-slide active"
+      style="background-image:url('https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=2000&q=90')">
+    </div>
 
-        <h1>
-          Humanity begins<br>
-          with <span>one act</span><br>
-          of kindness.
-        </h1>
+    <div class="hero-slide"
+      style="background-image:url('https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?w=2000&q=90')">
+    </div>
 
-        <p class="hero-description">
-          Every life matters. Every act of kindness counts.
-          Together, we are building opportunities, restoring hope
-          and creating a brighter future for communities in need.
-        </p>
+    <div class="hero-slide"
+      style="background-image:url('https://images.unsplash.com/photo-1531206715517-5c0ba140b2b8?w=2000&q=90')">
+    </div>
 
-        <div class="hero-actions">
-          <a href="#donate" class="btn btn-primary">
-            Make a Difference <span>↗</span>
-          </a>
-          <a href="#about" class="btn btn-outline">
-            Discover Our Mission
-          </a>
-        </div>
+    <div class="hero-slide"
+      style="background-image:url('https://images.unsplash.com/photo-1593113598332-cd288d649433?w=2000&q=90')">
+    </div>
 
-        <div class="hero-note">
-          <span>♥</span>
-          Compassion in action. Hope for everyone.
-        </div>
+  </div>
 
-      </div>
+  <div class="hero-overlay"></div>
 
-      <div class="hero-bottom container">
-        <span>01 — HUMANITY FIRST</span>
-        <span>TOGETHER, WE CAN DO MORE ↓</span>
-      </div>
-    </section>
+  <div class="container hero-content">
+
+    <span class="eyebrow light">
+      <span class="live-dot"></span>
+      <span id="heroEyebrow">A WORLD BUILT ON COMPASSION</span>
+    </span>
+
+    <h1 id="heroTitle">
+      Humanity begins<br>
+      with <span>one act</span><br>
+      of kindness.
+    </h1>
+
+    <p class="hero-description" id="heroDescription">
+      Every life matters. Every act of kindness counts.
+      Together, we are building opportunities, restoring hope
+      and creating a brighter future for communities in need.
+    </p>
+
+    <div class="hero-actions">
+      <a href="#donate" class="btn btn-primary">
+        Make a Difference <span>↗</span>
+      </a>
+
+      <a href="#about" class="btn btn-outline">
+        Discover Our Mission
+      </a>
+    </div>
+
+    <div class="hero-note">
+      <span>♥</span>
+      Compassion in action. Hope for everyone.
+    </div>
+
+  </div>
+
+  <div class="hero-controls container">
+
+    <div class="slide-indicators">
+      <button class="slide-dot active" data-slide="0"
+        aria-label="Show slide 1"></button>
+      <button class="slide-dot" data-slide="1"
+        aria-label="Show slide 2"></button>
+      <button class="slide-dot" data-slide="2"
+        aria-label="Show slide 3"></button>
+      <button class="slide-dot" data-slide="3"
+        aria-label="Show slide 4"></button>
+    </div>
+
+    <div class="slide-arrows">
+      <button id="prevSlide" aria-label="Previous slide">←</button>
+      <button id="nextSlide" aria-label="Next slide">→</button>
+    </div>
+
+  </div>
+
+  <div class="hero-bottom container">
+    <span>01 — HUMANITY FIRST</span>
+    <span>TOGETHER, WE CAN DO MORE ↓</span>
+  </div>
+
+</section>
+
 
     <!-- INTRODUCTION -->
     <section class="intro section-padding" id="about">
