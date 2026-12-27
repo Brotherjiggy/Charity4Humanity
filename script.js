@@ -10,6 +10,89 @@ document.addEventListener("DOMContentLoaded", () => {
 
     menuToggle.classList.toggle("active", isOpen);
     menuToggle.setAttribute("aria-expanded", String(isOpen));
+    
+  // HERO SLIDESHOW
+
+  const slides = document.querySelectorAll(".hero-slide");
+  const dots = document.querySelectorAll(".slide-dot");
+
+  const heroEyebrow = document.getElementById("heroEyebrow");
+  const heroTitle = document.getElementById("heroTitle");
+  const heroDescription = document.getElementById("heroDescription");
+
+  const heroContent = [
+    {
+      eyebrow: "A WORLD BUILT ON COMPASSION",
+      title: 'Humanity begins<br>with <span>one act</span><br>of kindness.',
+      description: "Every life matters. Every act of kindness counts. Together, we are building opportunities, restoring hope and creating a brighter future."
+    },
+    {
+      eyebrow: "HOPE FOR EVERY CHILD",
+      title: 'Every child deserves<br>a <span>brighter</span><br>tomorrow.',
+      description: "Education, opportunity and support can transform young lives. Together, let's create a future where every child has a chance to thrive."
+    },
+    {
+      eyebrow: "STRONGER COMMUNITIES",
+      title: 'Together we can<br>make a <span>difference.</span>',
+      description: "When communities come together, meaningful change becomes possible. Let's turn compassion into action and build lasting impact."
+    },
+    {
+      eyebrow: "GIVE HOPE. CHANGE LIVES.",
+      title: 'Your kindness<br>can <span>change</span><br>everything.',
+      description: "A helping hand can bring hope to someone who needs it most. Be part of a movement that puts humanity first."
+    }
+  ];
+
+  let currentSlide = 0;
+  let slideshowTimer;
+
+  function showSlide(index) {
+    currentSlide = (index + slides.length) % slides.length;
+
+    slides.forEach((slide, i) => {
+      slide.classList.toggle("active", i === currentSlide);
+    });
+
+    dots.forEach((dot, i) => {
+      dot.classList.toggle("active", i === currentSlide);
+    });
+
+    const content = heroContent[currentSlide];
+
+    heroEyebrow.textContent = content.eyebrow;
+    heroTitle.innerHTML = content.title;
+    heroDescription.textContent = content.description;
+  }
+
+  function nextSlide() {
+    showSlide(currentSlide + 1);
+  }
+
+  function startSlideshow() {
+    clearInterval(slideshowTimer);
+    slideshowTimer = setInterval(nextSlide, 5500);
+  }
+
+  document.getElementById("nextSlide").addEventListener("click", () => {
+    nextSlide();
+    startSlideshow();
+  });
+
+  document.getElementById("prevSlide").addEventListener("click", () => {
+    showSlide(currentSlide - 1);
+    startSlideshow();
+  });
+
+  dots.forEach(dot => {
+    dot.addEventListener("click", () => {
+      showSlide(Number(dot.dataset.slide));
+      startSlideshow();
+    });
+  });
+
+  showSlide(0);
+  startSlideshow();
+
   });
 
   // CLOSE MOBILE MENU AFTER CLICKING A LINK
